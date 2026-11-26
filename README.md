@@ -14,6 +14,9 @@
 | [math-lament](./math-lament/) | 数学问题解答与讲解 | 教育工具 | — |
 | [lexile-test](./lexile-test/) | 生成分级阅读理解选择题测验，检测孩子对英文书籍的理解程度并给出蓝思值参考 | 教育工具 | — |
 | [netease-playlist-export](./netease-playlist-export/) | 网易云音乐歌单 →「歌名 — 歌手」文本导出，无需登录（仅公开歌单） | 数据转换 | Python `requests` |
+| [photo-to-anki](./photo-to-anki/) | 书页照片/文字 → Anki 闪卡（问答卡 + 下划线挖空卡，pipe 分隔 CSV） | 学习工具 | — |
+| [quicker-action-authoring](./quicker-action-authoring/) | 把需求或 iOS 快捷指令转成可导入的 Quicker 组合动作（V1 JSON） | 自动化 | Python 3 |
+| [shortcuts-builder](./shortcuts-builder/) | 用自然语言生成、校验并签名 Apple 快捷指令（改编自 viticci/shortcuts-playground-plugin，MIT） | 自动化 | Python 3 |
 
 ## 项目特色
 
