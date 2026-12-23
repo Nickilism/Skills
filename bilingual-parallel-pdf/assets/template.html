@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>文章标题 / Article Title</title>
+<style>
+/* 本机适配（2026-12-15）：系统 Noto Serif CJK 是 CFF 轮廓字体，Chromium 打印只能嵌成 Type 3；
+   改用 Google Fonts 官方 Noto Serif SC（TrueType 轮廓，<字体目录>/）经 @font-face 载入，
+   嵌入为 CID TrueType 子集。家族名故意写成 "Noto Serif CJK SC"，与下方字体栈一致，勿改名。 */
+@font-face { font-family: "Noto Serif CJK SC"; font-weight: 400; src: url("fonts/NotoSerifSC-Regular.ttf"); }
+@font-face { font-family: "Noto Serif CJK SC"; font-weight: 700; src: url("fonts/NotoSerifSC-Bold.ttf"); }
+/* ============ 页面：A4 纵向、正常单页顺序排版，禁止任何拼版 ============ */
+@page {
+  size: A4;
+  margin: 18mm;
+}
+@page { @bottom-center { content: counter(page); font-family: "Noto Serif"; font-size: 9.5pt; color: #666; } }
+
+/* 字号理由：按 A4 缩印成小册子后仍偏小，故默认字号较上一版上调一档。 */
+:root {
+  --en-size: 14pt;     /* 缩成册后约 9.9pt */
+  --zh-size: 13.5pt;   /* 缩成册后约 9.6pt */
+  --en-lh: 1.5;
+  --zh-lh: 1.7;
+  --ink: #111;
+  --muted: #555;
+}
+
+/* 每个元素都要显式带字体栈：拉丁在前，CJK 回退。
+   只写 serif / sans-serif 会回退系统字体 → Type 3、撇号全角。 */
+html, body, p, h1, h2, h3, h4, li, td, th, figcaption, blockquote, a, span, em, strong, code, pre {
+  font-family: "Noto Serif", "Noto Serif CJK SC", serif;
+  color: var(--ink);
+}
+
+body {
+  font-size: var(--zh-size);
+  line-height: var(--zh-lh);
+  margin: 0;
+}
+
+/* ============ 标题层级（同时决定 PDF 书签：只用 h1/h2/h3） ============ */
+h1.title { font-size: 25pt; line-height: 1.3; margin: 0 0 4mm; text-align: center; font-weight: 700; }
+p.subtitle-en { font-size: 14pt; margin: 0 0 1mm; text-align: center; font-style: italic; color: var(--muted); }
+p.subtitle-zh { font-size: 13.5pt; margin: 0 0 8mm; text-align: center; color: var(--muted); }
+
+h2 {
+  font-size: 17pt;
+  line-height: 1.35;
+  margin: 9mm 0 1.5mm;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+/* 小标题的中文译文：用 p，不要用 h2，否则书签重复 */
+p.h-zh {
+  font-size: 16pt;
+  line-height: 1.5;
+  margin: 0 0 4mm;
+  color: var(--muted);
+  break-after: avoid;
+}
+
+h3 { font-size: 14.5pt; margin: 6mm 0 1mm; break-after: avoid; }
+
+/* ============ 逐段对照：一段英文 + 一段中文 ============ */
+.pair {
+  break-inside: avoid;      /* 尽量让英文段与其译文同页 */
+  page-break-inside: avoid;
+  margin: 0 0 4mm;
+}
+.pair p { margin: 0; }
+.pair .en {
+  font-size: var(--en-size);
+  line-height: var(--en-lh);
+  margin-bottom: 2mm;
+  hyphens: manual;          /* 不做自动断词，避免拆词 */
+  text-align: left;
+}
+.pair .zh {
+  font-size: var(--zh-size);
+  line-height: var(--zh-lh);
+  text-align: justify;
+}
+
+/* 单段特别长时允许跨页，避免整段留白过大 */
+.pair.long { break-inside: auto; page-break-inside: auto; }
+
+/* ============ 行内样式：加粗、斜体、下划线、链接、代码 ============ */
+strong, b { font-weight: 700; }
+em, i { font-style: italic; }
+u { text-decoration: underline; }
+a { color: #0b4f8a; text-decoration: underline; }
+code, pre, kbd, samp {
+  font-family: "Noto Serif CJK SC", "Noto Serif", monospace;
+  font-size: 0.92em;
+  background: #f4f4f4;
+}
+pre { padding: 2.5mm 3mm; white-space: pre-wrap; break-inside: avoid; }
+blockquote {
+  margin: 0 0 3mm;
+  padding: 1mm 0 1mm 4mm;
+  border-left: 2pt solid #c8c8c8;
+  color: #333;
+}
+
+/* 列表：标记也要带字体，否则 ::marker 回退会报 Type 3 */
+ul, ol { margin: 0 0 3mm; padding-left: 7mm; }
+li::marker { font-family: "Noto Serif", "Noto Serif CJK SC", serif; }
+
+/* ============ 图片与双语图注 ============ */
+figure { margin: 0 0 5mm; break-inside: avoid; page-break-inside: avoid; }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto 2mm; }
+figcaption { font-size: 11pt; line-height: 1.45; color: var(--muted); }
+figcaption .cap-zh { display: block; font-size: 10.5pt; }
+
+/* ============ 表格（表头与单元格都要双语） ============ */
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 11pt; break-inside: avoid; }
+th, td { border: 0.6pt solid #bbb; padding: 1.6mm 2mm; vertical-align: top; text-align: left; }
+th { background: #f2f2f2; font-weight: 700; }
+td .zh, th .zh { display: block; font-size: 11pt; color: #333; }
+
+/* ============ 脚注 / 参考文献：同样双语 ============ */
+sup.fn { font-size: 0.72em; vertical-align: super; line-height: 0; }
+section.notes { margin-top: 10mm; border-top: 0.6pt solid #999; padding-top: 3mm; }
+section.notes h3 { margin-top: 0; }
+section.notes ol { padding-left: 7mm; }
+section.notes li { font-size: 11pt; line-height: 1.45; margin-bottom: 2mm; }
+section.notes li .zh { display: block; font-size: 11pt; color: #333; }
+
+/* ============ 分页控制 ============ */
+.page-break { break-before: page; page-break-before: always; }
+img, table, pre, blockquote { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+
+/* 图中文字图注：结构化分行，禁止英文+括号中文连排（硬规则 7） */
+.imgtext { display: block; background: #f6f4ef; border-radius: 1.2mm; padding: 2.6mm 3.5mm 2.8mm; margin-top: 2.2mm; text-align: left; }
+.imgtext .it-head { display: block; font-weight: 700; color: #333; font-size: 10.5pt; margin-bottom: 1.1mm; }
+.imgtext .it-group { display: block; font-weight: 700; color: #333; font-size: 10.5pt; margin: 1.6mm 0 0.9mm; }
+.imgtext .it-turn, .imgtext .it-item { display: block; margin: 0 0 1.1mm; break-inside: avoid; page-break-inside: avoid; }
+.imgtext .it-who { display: inline; font-weight: 700; color: #333; font-size: 9.5pt; margin-right: 2mm; }
+.imgtext .it-en { display: inline; font-size: 11pt; line-height: 1.4; color: #222; }
+.imgtext .it-item .it-en { display: block; }
+.imgtext .it-zh { display: block; font-size: 10.5pt; line-height: 1.5; color: var(--muted); }
+.imgtext .it-note { display: block; font-size: 10.5pt; line-height: 1.5; color: var(--muted); margin-top: 1.2mm; }
+figure { break-inside: auto; page-break-inside: auto; }
+figure img { break-after: avoid; page-break-after: avoid; }
+</style>
+</head>
+<body>
+
+<!-- 封面（可选；不需要就删掉整段） -->
+<header class="cover">
+  <h1 class="title">English Article Title</h1>
+  <p class="subtitle-en">Optional English subtitle</p>
+  <p class="subtitle-zh">中文标题 · 副标题</p>
+</header>
+
+<!-- 一级小标题：h2 生成书签；中文用 p.h-zh，不重复生成 -->
+<h2>Section Heading in English</h2>
+<p class="h-zh">一级小标题中文</p>
+
+<div class="pair">
+  <p class="en">English paragraph text goes here — keep one source paragraph per block, with <strong>bold</strong>, <em>italic</em>, <a href="https://example.com">links</a> and list/quote markup preserved.</p>
+  <p class="zh">对应的中文译文，逐段一一对应，不合并、不拆分原文段落。中文标点用全角。</p>
+</div>
+
+<div class="pair long">
+  <p class="en">A very long paragraph may use the <code>long</code> class so it can break across pages instead of leaving a large gap.</p>
+  <p class="zh">特别长的段落加 <code>long</code> 类，允许跨页断开。</p>
+</div>
+
+<!-- 图片 + 双语图注 -->
+<figure>
+  <img src="images/01.jpg" alt="Figure 1">
+  <figcaption>
+    <span class="cap-en">Figure 1. English caption.</span>
+    <span class="cap-zh">图 1　中文图注。</span>
+  </figcaption>
+</figure>
+
+<!-- 表格：表头与单元格双语 -->
+<table>
+  <thead><tr><th>Item<span class="zh">项目</span></th><th>Value<span class="zh">数值</span></th></tr></thead>
+  <tbody><tr><td>Body<span class="zh">正文</span></td><td>14 / 13.5 pt<span class="zh">英文／中文字号</span></td></tr></tbody>
+</table>
+
+<!-- 引用块 -->
+<blockquote>
+  <p class="en">Quoted English text.<sup class="fn">1</sup></p>
+  <p class="zh">引用的中文译文。<sup class="fn">1</sup></p>
+</blockquote>
+
+<!-- 注释：h3 生成书签 -->
+<section class="notes page-break">
+  <h3>Notes</h3>
+  <ol>
+    <li>English footnote text.<span class="zh">中文脚注译文。</span></li>
+  </ol>
+</section>
+
+</body>
+</html>
