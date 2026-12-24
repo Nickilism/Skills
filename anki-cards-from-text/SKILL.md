@@ -8,15 +8,17 @@
 
 ## Write the cards
 
-- Write every card in simplified Chinese. The user set that default on 2026-12-14 and asked for it to hold from then on. Keep the original English sentence on the back when the source is English, so the wording stays checkable. When the user asks for a bilingual batch (2026-12-23, that batch only, not a new default), put the Chinese question then the English question on the front, and the Chinese answer then the English answer on the back, separated by `<br>`.
+- Write every card in simplified Chinese, the standing default. Keep the original English sentence on the back when the source is English, so the wording stays checkable. When the user asks for a bilingual batch, for that batch only and not as a new default, put the Chinese question then the English question on the front, and the Chinese answer then the English answer on the back, separated by `<br>`. The card template script downgrades a line to smaller grey English styling only when the line contains no Chinese characters and at least three English words, so always put Chinese and English on separate `<br>` lines and never mix them on one line if the English should read as secondary. A short English fragment under three words stays at main size, which is fine.
 
-- When the user likes an article and wants its content extracted into Anki, extract generously along the article's main line (2026-12-23: "要多提炼一些文章内容到anki"; that article yielded 9 cards). The at-most-two limit applies only to incidental suggestions, not to an article extraction the user asked for.
+- When the user likes an article and wants its content extracted into Anki, extract generously along the article's main line. The user's words for this density are "要多提炼一些文章内容到anki".
+
+- Give the article's pivot sentence its own card with the sentence verbatim when the article turns on one quotable line. A concept card covering the same idea does not replace it, and the user may ask for that exact sentence by name.
 
 - Give one card one point. Split a passage with several claims into several cards instead of blanking everything in one card.
 
-- Put a concrete question or a cloze statement on the front. Wrap the term or number to recall in `<u>` tags and keep the rest of the front understandable without this conversation.
+- Put a concrete question on the front. Wrap the term or number to recall in `<u>` tags and keep the rest of the front understandable without this conversation.
 
-- Put the answer first on the back, then one short example or context line when it helps, then the original sentence. Mark the key term with `<b>` tags on the back.
+- Put the answer first on the back, then one short example or context line when it helps, then the original sentence. Mark the key term with `<b>` tags on the back, wrapping a short phrase only and never a whole sentence. Since the 2026-12-24 card-style template, long highlighted segments wrap instead of overflowing, so this is now a readability rule rather than a layout constraint; a whole-sentence colour block still buries the point. Wrap the trailing English original sentence in `<i>` so it renders as the quiet green note; conversely, never let a Chinese `<i>` highlight be the last or only `<i>` on the back, or the template misreads it as the English original and drops its green block.
 
 - Add plain tags that name the source and the concept, with no spaces inside a tag. Keep tags short enough to reuse on the next card from the same article.
 
@@ -28,7 +30,7 @@
 
 - Keep each card on one row and use `<br>` for line breaks inside a field. Tell the user to enable Allow HTML on import.
 
-- Name the file for its topic and date so a later batch does not overwrite it. Say how many cards the file holds and what each one covers, in one short message.
+- Name the file for its topic and date so a later batch does not overwrite it. Say how many cards the file holds and what each one covers, in one short message. Name the note type in that message. Concept cards import as Basic with front, back, and tags mapped in column order. Reserve the Cloze note type for a batch that tests exact sentences or terms, and say so when you use it.
 
 ## Check before sending
 
@@ -36,7 +38,7 @@
 
 - Proofread the Chinese text in the file itself before delivery. Fix your own typos in the file and never ship a note asking the user to correct one while copying.
 
-- Check that no traditional Chinese characters slipped into the simplified text and that every `<u>` and `<b>` tag is closed.
+- Check that no traditional Chinese characters slipped into the simplified text and that every `<u>` and `<b>` tag is closed. Scan the file for the longest `<b>` and `<u>` segment in each field and shorten any that wraps a whole sentence. In a bilingual batch, confirm Chinese and English sit on separate `<br>` lines so the template script can downgrade the English.
 
 - Read each front on its own and repair any card that leaks its answer or admits a second defensible answer. Drop a card that stays ambiguous after one repair.
 
