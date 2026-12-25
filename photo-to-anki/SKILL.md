@@ -33,10 +33,10 @@ Use whenever the user sends book-page photos / text and wants Anki cards.
 
 ## 3b. Styling — the user's card template CSS (card-style redesign 2026-12-24)
 - These cards land in the book-excerpt deck: light warm-grey page, white rounded cards, Tags as a blue capsule above the question card, Book/Writer as secondary meta under the answer, OriginalQuote behind a "显示原文摘录" collapsible. Question renders 20px serif, Answer 17px.
-- `<u>` = the blank: on the front (`.zm u`) text is transparent over a blank underline; on the back (`.bm u`) it shows as white text on a deep-navy pill (#1a519f). Use `<u>` ONLY for words the user must recall.
-- `<b>`/`<strong>` = white text on a blue pill (#2a6fd6). Use sparingly for key terms on the back/context, never on the front of a fill-in card next to the blank (would draw the eye / leak).
-- `<i>`/`<em>` = white text on a **green** pill (#23803c), NOT italic. Use for a secondary highlight (e.g. a contrasting term in comparison cards). Never use `<i>` for book titles, English phrases, or ordinary italics.
-- Long highlighted segments now wrap (the old `nowrap` overflow is gone), but still highlight short phrases only — a whole-sentence colour block buries the point.
+- `<u>` = the blank: on the front (`.zm u`) text is transparent over a blank underline; on the back (`.bm u`) it shows as warm terracotta-orange text (#b05a17) with a matching underline (since 2026-12-25; no background blocks). Use `<u>` ONLY for words the user must recall.
+- `<b>`/`<strong>` = muted blue text (#1663ad) with a matching underline. Use sparingly for key terms on the back/context, never on the front of a fill-in card next to the blank (would draw the eye / leak).
+- `<i>`/`<em>` = green text (#2e7d46) with a matching underline, NOT italic. Use for a secondary highlight (e.g. a contrasting term in comparison cards). Never use `<i>` for book titles, English phrases, or ordinary italics.
+- Long highlighted segments now wrap (the old `nowrap` overflow is gone), but still highlight short phrases only — a whole-sentence highlight buries the point.
 - `<span class="hint">…</span>` = faint grey text → use for disambiguating hints.
 - `<span class="biaoqian">…</span>` = blue capsule label → use for source/page/date lines and "常识补充（非原文）" notes.
 - Avoid inline colour/size styles; rely on these classes. Left-aligned; keep lines short. The template script downgrades a pure-English line (no Chinese characters, at least three English words) inside Question/Answer to smaller grey text, order notwithstanding — English-first bilingual lines are downgraded too. Keep Chinese and English on separate `<br>` lines so the script can tell them apart; a short English fragment under three words stays at main size. Book/Writer, the quote toggle, and OriginalQuote are not downgraded.
